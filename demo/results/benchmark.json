@@ -1,0 +1,77 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX",
+    "os": "Windows 11"
+  },
+  "openvino": "2026.4.0-22959-99c81491cc3-releases/2026/4",
+  "hint": "LATENCY",
+  "warmup_runs": 50,
+  "timed_runs": 300,
+  "results": {
+    "CPU": {
+      "name": "Intel(R) Core(TM) Ultra 9 285HX",
+      "fp32": {
+        "model_ms": {
+          "p50": 8.95,
+          "p95": 10.64,
+          "mean": 9.08
+        },
+        "end_to_end_ms": {
+          "p50": 12.63,
+          "p95": 14.31,
+          "mean": 12.77
+        }
+      },
+      "int8": {
+        "model_ms": {
+          "p50": 4.31,
+          "p95": 5.54,
+          "mean": 4.45
+        },
+        "end_to_end_ms": {
+          "p50": 8.39,
+          "p95": 10.02,
+          "mean": 8.61
+        }
+      },
+      "int8_speedup_model_p50": 2.08,
+      "int8_speedup_end_to_end_p50": 1.51
+    },
+    "GPU.0": {
+      "name": "Intel(R) Graphics (iGPU)",
+      "fp32": {
+        "model_ms": {
+          "p50": 9.91,
+          "p95": 10.59,
+          "mean": 10.02
+        },
+        "end_to_end_ms": {
+          "p50": 13.92,
+          "p95": 14.75,
+          "mean": 14.04
+        }
+      },
+      "int8": {
+        "model_ms": {
+          "p50": 4.07,
+          "p95": 4.7,
+          "mean": 4.1
+        },
+        "end_to_end_ms": {
+          "p50": 8.35,
+          "p95": 9.13,
+          "mean": 8.44
+        }
+      },
+      "int8_speedup_model_p50": 2.43,
+      "int8_speedup_end_to_end_p50": 1.67
+    }
+  },
+  "capacity_estimate": {
+    "assumption": "one inference loop on the CPU, INT8 end-to-end p50, 2 frames per second per camera, one model; stream decoding, rule evaluation and alert delivery not included",
+    "load_per_camera": 0.0168,
+    "cameras_below_warn_60pct": 35,
+    "cameras_below_reject_70pct": 41
+  },
+  "note": "Developer laptop measurement on the public demo model; site computers and models differ. On the integrated GPU OpenVINO computes the 'fp32' model in FP16 by default."
+}

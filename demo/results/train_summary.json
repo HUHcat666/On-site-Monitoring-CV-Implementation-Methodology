@@ -1,0 +1,81 @@
+{
+  "dataset": "Ultralytics Construction-PPE (Ultralytics team, CC BY 4.0)",
+  "images": {
+    "train": 640,
+    "val": 200,
+    "test": 160
+  },
+  "split": {
+    "test_split": "carved from the shipped train split: 20% of images, pHash near-duplicate groups (hamming <= 6) kept whole",
+    "train_pool": 800,
+    "groups": 800,
+    "multi_image_groups": 0,
+    "largest_group": 1
+  },
+  "classes": [
+    "helmet",
+    "gloves",
+    "vest",
+    "boots",
+    "goggles",
+    "Person",
+    "no_helmet",
+    "no_goggle",
+    "no_gloves",
+    "no_boots",
+    "forklift",
+    "no_vest"
+  ],
+  "start_weights": "yolo26n.pt",
+  "imgsz": 640,
+  "batch": 32,
+  "seed": 0,
+  "epochs_requested": 100,
+  "epochs_run": 100,
+  "best_epoch_by_val_mAP50-95": 86,
+  "train_minutes": 7.2,
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "ultralytics": "8.4.101",
+  "torch": "2.11.0+cu128",
+  "val": {
+    "mAP50": 0.7325,
+    "mAP50-95": 0.5087,
+    "precision": 0.819,
+    "recall": 0.6594,
+    "per_class_mAP50-95": {
+      "helmet": 0.645,
+      "gloves": 0.5666,
+      "vest": 0.697,
+      "boots": 0.5533,
+      "goggles": 0.5675,
+      "Person": 0.7564,
+      "no_helmet": 0.3535,
+      "no_goggle": 0.0657,
+      "no_gloves": 0.3714,
+      "no_boots": 0.5294,
+      "forklift": 0.5489,
+      "no_vest": 0.4501
+    }
+  },
+  "test": {
+    "mAP50": 0.7529,
+    "mAP50-95": 0.5391,
+    "precision": 0.8253,
+    "recall": 0.6701,
+    "per_class_mAP50-95": {
+      "helmet": 0.7024,
+      "gloves": 0.5337,
+      "vest": 0.6881,
+      "boots": 0.6014,
+      "goggles": 0.5767,
+      "Person": 0.779,
+      "no_helmet": 0.3339,
+      "no_goggle": 0.1215,
+      "no_gloves": 0.3724,
+      "no_boots": 0.5645,
+      "forklift": 0.6282,
+      "no_vest": 0.567
+    }
+  },
+  "note": "best.pt = the epoch with the highest validation mAP50-95; test is only read after training."
+}

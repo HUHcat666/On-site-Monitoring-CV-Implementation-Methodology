@@ -1,0 +1,55 @@
+# 其余四种通用规则的写法示例（测试与文档用）。
+# 标签直接用通用名；数值是示例值，真实工地须按机位标定。
+pack: examples
+description: in_zone / too_close / present / missing_nearby 的写法示例
+
+aliases: {}
+
+defaults:
+  vote: [6, 10]
+  cooldown_s: 60
+  conf: {_default: 0.35}
+
+rules:
+  person_in_restricted_zone:
+    title: 人员进入隔离限制区
+    kind: in_zone
+    level: orange
+    subject: person
+    params: {zone_kind: restricted}          # 在点位配置里画的多边形
+    requires_labels: [person]
+
+  person_in_lifting_zone:
+    title: 人员进入吊装警戒区
+    kind: in_zone
+    level: orange
+    subject: person
+    params: {zone_labels: [warning_zone]}    # 也可以用模型认出来的警戒区
+
+  person_near_machine:
+    title: 人员进入机械车辆危险距离
+    kind: too_close
+    level: red
+    subject: person
+    params: {hazards: [excavator, truck], max_gap: 0.5}   # 间距 ≤ 0.5 个人身高
+
+  person_under_load:
+    title: 人员进入吊物下方危险区
+    kind: too_close
+    level: red
+    subject: person
+    params: {hazards: [suspended_load], relation: below, side_margin: 0.2}
+
+  smoke_or_flame:
+    title: 发现烟雾 / 火焰
+    kind: present
+    level: red
+    vote: [1, 1]                             # 烟火一帧就报
+    cooldown_s: 30
+    params: {labels: [smoke, flame]}
+
+  hot_work_without_extinguisher:
+    title: 动火作业周边无灭火器材
+    kind: missing_nearby
+    level: orange
+    params: {anchors: [flame], required: [fire_extinguisher], max_dist: 0.25}   # 画面对角线的 25% 以内

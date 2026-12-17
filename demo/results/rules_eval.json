@@ -1,0 +1,81 @@
+{
+  "model": "INT8 model from step 2 (OpenVINO, CPU)",
+  "split": "test (160 images)",
+  "rule_pack": "configs/rules/ppe_demo.yaml (example thresholds, still-image mode)",
+  "direct_class_conf": 0.35,
+  "results": {
+    "no_helmet": {
+      "ground_truth_cases": 132,
+      "images_with_cases": 71,
+      "rule_layer": {
+        "per_alarm": {
+          "tp": 88,
+          "fp": 50,
+          "fn": 44,
+          "precision": 0.6377,
+          "recall": 0.6667
+        },
+        "per_image": {
+          "tp": 64,
+          "fp": 15,
+          "fn": 7,
+          "precision": 0.8101,
+          "recall": 0.9014
+        }
+      },
+      "direct_class": {
+        "per_alarm": {
+          "tp": 73,
+          "fp": 8,
+          "fn": 59,
+          "precision": 0.9012,
+          "recall": 0.553
+        },
+        "per_image": {
+          "tp": 55,
+          "fp": 1,
+          "fn": 16,
+          "precision": 0.9821,
+          "recall": 0.7746
+        }
+      }
+    },
+    "no_vest": {
+      "ground_truth_cases": 100,
+      "images_with_cases": 66,
+      "rule_layer": {
+        "per_alarm": {
+          "tp": 69,
+          "fp": 36,
+          "fn": 31,
+          "precision": 0.6571,
+          "recall": 0.69
+        },
+        "per_image": {
+          "tp": 57,
+          "fp": 17,
+          "fn": 9,
+          "precision": 0.7703,
+          "recall": 0.8636
+        }
+      },
+      "direct_class": {
+        "per_alarm": {
+          "tp": 58,
+          "fp": 4,
+          "fn": 42,
+          "precision": 0.9355,
+          "recall": 0.58
+        },
+        "per_image": {
+          "tp": 47,
+          "fp": 0,
+          "fn": 19,
+          "precision": 1.0,
+          "recall": 0.7121
+        }
+      }
+    }
+  },
+  "note": "Missing-PPE labels in this dataset only mark visible body regions; a person whose head is hidden has neither helmet nor no_helmet, so a rule alarm on such a person counts as a false alarm."
+}

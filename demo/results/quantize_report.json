@@ -1,0 +1,110 @@
+{
+  "openvino": "2026.4.0-22959-99c81491cc3-releases/2026/4",
+  "nncf": "2.19.0",
+  "method": "nncf.quantize_with_accuracy_control, preset MIXED, drop_type ABSOLUTE, max_drop 0.01, max_iterations 50; box arithmetic of the detection head kept in floating point",
+  "calibration_images": 300,
+  "accuracy_control_split": "val (200 images), metric mAP50-95 from sitecv.metrics",
+  "gate_split": "test (160 images), never seen by training or quantization",
+  "size_mb": {
+    "fp32": 10.0,
+    "int8": 3.35
+  },
+  "seconds": {
+    "export": 5.2,
+    "quantize": 25.9
+  },
+  "val": {
+    "fp32": {
+      "mAP50": 0.7248,
+      "mAP50-95": 0.5094
+    },
+    "int8": {
+      "mAP50": 0.7239,
+      "mAP50-95": 0.5036
+    }
+  },
+  "test": {
+    "fp32": {
+      "mAP50": 0.7548,
+      "mAP50-95": 0.5367
+    },
+    "int8": {
+      "mAP50": 0.7556,
+      "mAP50-95": 0.5303
+    },
+    "box_consistency": 0.957
+  },
+  "critical_classes_test_AP50-95": {
+    "Person": {
+      "fp32": 0.7731,
+      "int8": 0.7676
+    },
+    "helmet": {
+      "fp32": 0.701,
+      "int8": 0.691
+    },
+    "vest": {
+      "fp32": 0.6902,
+      "int8": 0.678
+    }
+  },
+  "release_gate": {
+    "verdict": "pass",
+    "reasons": [],
+    "figures": {
+      "drop": 0.0064,
+      "consistency": 0.957
+    }
+  },
+  "per_class_test_AP50-95": {
+    "helmet": {
+      "fp32": 0.701,
+      "int8": 0.691
+    },
+    "gloves": {
+      "fp32": 0.5454,
+      "int8": 0.5446
+    },
+    "vest": {
+      "fp32": 0.6902,
+      "int8": 0.678
+    },
+    "boots": {
+      "fp32": 0.601,
+      "int8": 0.5861
+    },
+    "goggles": {
+      "fp32": 0.5764,
+      "int8": 0.5632
+    },
+    "Person": {
+      "fp32": 0.7731,
+      "int8": 0.7676
+    },
+    "no_helmet": {
+      "fp32": 0.3426,
+      "int8": 0.3327
+    },
+    "no_goggle": {
+      "fp32": 0.118,
+      "int8": 0.1171
+    },
+    "no_gloves": {
+      "fp32": 0.3767,
+      "int8": 0.3707
+    },
+    "no_boots": {
+      "fp32": 0.5776,
+      "int8": 0.5656
+    },
+    "forklift": {
+      "fp32": 0.574,
+      "int8": 0.5981
+    },
+    "no_vest": {
+      "fp32": 0.565,
+      "int8": 0.5485
+    }
+  },
+  "note": "mAP comes from sitecv.metrics (COCO 101-point) on both sides of every comparison; it differs slightly from the Ultralytics numbers in train_summary.json."
+}

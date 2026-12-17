@@ -1,0 +1,57 @@
+# PPE 演示规则包 —— 只配合公开数据 Construction-PPE 训练的演示模型使用。
+#
+# 写法说明：
+# - 规则里用通用名（person / helmet / vest）；aliases 把它们对到模型的类别名。换模型只改 aliases。
+# - 数值全部是示例值：真实工地要按机位（俯角、距离、分辨率）重新标定。
+# - norm_ref 只写规范名称，具体条款请由安全工程师核对后填写。
+pack: ppe_demo
+description: PPE 演示规则包（公开数据演示用，阈值为示例值）
+
+aliases:
+  person: [Person, person, worker]
+  helmet: [helmet, hardhat]
+  vest: [vest, reflective_vest]
+
+defaults:
+  vote: [6, 10]          # 最近 10 帧里至少 6 帧成立才报
+  cooldown_s: 60         # 同一摄像头同一条规则 60 秒内不重复报
+  conf: {_default: 0.35}
+  min_subject_height: 0.05   # 人框高度不到画面 5% 的太远，不判
+
+rules:
+  no_helmet:
+    title: 未佩戴安全帽
+    kind: missing_ppe
+    level: orange
+    subject: person
+    conf: {person: 0.40, helmet: 0.35}
+    params:
+      checks: [{item: helmet, roi: [0.0, 0.3]}]   # 头部 = 人框最上面 30%
+      min_overlap: 0.3
+    norm_ref: JGJ 59《建筑施工安全检查标准》（示例，条款待核对）
+
+  no_vest:
+    title: 未穿反光衣
+    kind: missing_ppe
+    level: orange
+    subject: person
+    conf: {person: 0.40, vest: 0.35}
+    params:
+      checks: [{item: vest, roi: [0.2, 0.75]}]    # 躯干 = 人框 20%–75% 高度
+      min_overlap: 0.3
+    norm_ref: JGJ 59《建筑施工安全检查标准》（示例，条款待核对）
+
+  no_helmet_and_vest:
+    title: 同时缺少安全帽和反光衣
+    kind: missing_ppe
+    level: red
+    subject: person
+    conf: {person: 0.40, helmet: 0.35, vest: 0.35}
+    params:
+      checks:
+        - {item: helmet, roi: [0.0, 0.3]}
+        - {item: vest, roi: [0.2, 0.75]}
+      require_all_missing: true
+      min_overlap: 0.3
+    suppresses: [no_helmet, no_vest]   # 红色告警已经覆盖两条橙色告警，不重复推送
+    norm_ref: JGJ 59《建筑施工安全检查标准》（示例，条款待核对）

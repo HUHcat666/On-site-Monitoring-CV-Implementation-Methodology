@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sitecv"
+version = "0.1.0"
+description = "On-site monitoring CV implementation methodology: rule layer, multi-camera scheduling, INT8 accuracy-aware quantization gates, hard-sample mining and data-flywheel gates. Reference implementation with a public-data demo."
+readme = "README.en.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+dependencies = ["numpy>=1.24", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+deploy = ["openvino>=2024.6", "nncf>=2.14", "opencv-python>=4.8"]
+train = ["ultralytics>=8.3"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["sitecv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
